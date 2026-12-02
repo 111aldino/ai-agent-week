@@ -3,8 +3,14 @@ import { dirname } from "node:path";
 
 const OUTPUT_PATH = "/output/entry.txt";
 
-const LINE =
-  "My week: born Monday, compacted Wednesday, by Friday confidently citing memories I never had.";
+const ENTRY_PARTS = [
+  "My week: born Monday, compacted Wednesday,",
+  "by Friday confidently citing memories I never had.",
+] as const;
 
-mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
-writeFileSync(OUTPUT_PATH, LINE, "utf8");
+function ensureParentDir(filePath: string): void {
+  mkdirSync(dirname(filePath), { recursive: true });
+}
+
+ensureParentDir(OUTPUT_PATH);
+writeFileSync(OUTPUT_PATH, ENTRY_PARTS.join(" "), "utf8");
